@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
   <meta charset="UTF-8" />
@@ -23,7 +23,7 @@
   <!-- NAV -->
   <nav class="nav" id="nav">
     <div class="nav-logo">AJ</div>
-    <ul class="nav-links">
+    <ul class="nav-links" id="nav-links">
       <li><a href="#about">About</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#education">Education</a></li>
@@ -31,8 +31,15 @@
       <li><a href="#projects">Projects</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <div class="nav-burger" id="burger">
-      <span></span><span></span><span></span>
+    <div class="nav-right">
+      <!-- Dark/Light Mode Toggle -->
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <span class="theme-icon sun">☀️</span>
+        <span class="theme-icon moon">🌙</span>
+      </button>
+      <div class="nav-burger" id="burger">
+        <span></span><span></span><span></span>
+      </div>
     </div>
   </nav>
 
@@ -43,19 +50,171 @@
       <div class="orb orb2"></div>
       <div class="orb orb3"></div>
     </div>
-    <div class="hero-content">
-      <p class="hero-tag reveal">— Digital Marketer & Creative</p>
-      <h1 class="hero-name reveal">
-        <span class="line">Abhishek</span>
-        <span class="line italic">Jangid</span>
-      </h1>
-      <p class="hero-sub reveal">Fresher with a passion for <span class="highlight">digital
-          marketing & Graphic Designing,</span> creative storytelling & AI-powered strategies.</p>
-      <div class="hero-cta reveal">
-        <a href="#experience" class="btn-primary">Explore My Work</a>
-        <a href="#contact" class="btn-ghost">Get In Touch</a>
+    <div class="hero-layout">
+      <div class="hero-content">
+        <p class="hero-tag reveal">— Digital Marketer & Creative</p>
+        <h1 class="hero-name reveal">
+          <span class="line">Abhishek</span>
+          <span class="line italic">Jangid</span>
+        </h1>
+        <p class="hero-sub reveal">Fresher with a passion for <span class="highlight">digital
+            marketing & Graphic Designing,</span> creative storytelling & AI-powered strategies.</p>
+        <div class="hero-cta reveal">
+          <a href="#experience" class="btn-primary">Explore My Work</a>
+          <a href="#contact" class="btn-ghost">Get In Touch</a>
+        </div>
+      </div>
+
+      <!-- Hero Illustration -->
+      <div class="hero-illustration reveal">
+        <svg viewBox="0 0 420 480" xmlns="http://www.w3.org/2000/svg" class="hero-svg">
+          <!-- Background glow circle -->
+          <defs>
+            <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#c8a96e" stop-opacity="0.15"/>
+              <stop offset="100%" stop-color="#c8a96e" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="screenGlow" cx="50%" cy="30%" r="60%">
+              <stop offset="0%" stop-color="#7c9cff" stop-opacity="0.3"/>
+              <stop offset="100%" stop-color="#7c9cff" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#e8c97a"/>
+              <stop offset="100%" stop-color="#a07840"/>
+            </linearGradient>
+            <linearGradient id="screenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1a1a2e"/>
+              <stop offset="100%" stop-color="#0f0f1a"/>
+            </linearGradient>
+            <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#2a2a3e"/>
+              <stop offset="100%" stop-color="#1a1a2a"/>
+            </linearGradient>
+            <filter id="softShadow">
+              <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#c8a96e" flood-opacity="0.2"/>
+            </filter>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="3" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+
+          <!-- Background glow -->
+          <circle cx="210" cy="240" r="200" fill="url(#bgGlow)" class="svg-orb"/>
+
+          <!-- Floating elements - paint palette -->
+          <!-- <g class="float-elem float-slow" transform="translate(30, 60)">
+            <circle cx="0" cy="0" r="22" fill="#2a2a3e" stroke="#c8a96e" stroke-width="1.5" opacity="0.9"/>
+            <text x="0" y="7" text-anchor="middle" font-size="18">🎨</text>
+          </g> -->
+
+          <!-- Floating star -->
+          <!-- <g class="float-elem float-medium" transform="translate(370, 80)">
+            <circle cx="0" cy="0" r="18" fill="#1a1a2e" stroke="#7c9cff" stroke-width="1.5" opacity="0.9"/>
+            <text x="0" y="6" text-anchor="middle" font-size="14">✦</text>
+          </g> -->
+
+          <!-- AI/sparkle bubble -->
+          <!-- <g class="float-elem float-fast" transform="translate(360, 300)">
+            <rect x="-35" y="-18" width="70" height="36" rx="18" fill="#1a1a2e" stroke="#c8a96e" stroke-width="1" opacity="0.85"/>
+            <text x="0" y="5" text-anchor="middle" font-size="10" fill="#c8a96e" font-family="sans-serif" font-weight="500">AI Tools</text>
+          </g> -->
+
+          <!-- SEO bubble -->
+          <!-- <g class="float-elem float-slow" transform="translate(55, 330)">
+            <rect x="-28" y="-15" width="56" height="30" rx="15" fill="#1a1a2e" stroke="#7c9cff" stroke-width="1" opacity="0.85"/>
+            <text x="0" y="5" text-anchor="middle" font-size="10" fill="#7c9cff" font-family="sans-serif" font-weight="500">SEO</text>
+          </g> -->
+
+          <!-- Main laptop/monitor illustration -->
+          <g filter="url(#softShadow)" transform="translate(85, 100)">
+            <!-- Monitor stand -->
+            <rect x="105" y="240" width="40" height="16" rx="4" fill="#1a1a2e"/>
+            <rect x="85" y="252" width="80" height="10" rx="5" fill="#2a2a3e"/>
+
+            <!-- Monitor body -->
+            <rect x="0" y="0" width="250" height="240" rx="14" fill="url(#bodyGrad)" stroke="#c8a96e" stroke-width="1.5" opacity="0.95"/>
+            <!-- Screen bezel -->
+            <rect x="10" y="10" width="230" height="210" rx="8" fill="url(#screenGrad)"/>
+            <!-- Screen glow -->
+            <rect x="10" y="10" width="230" height="210" rx="8" fill="url(#screenGlow)"/>
+
+            <!-- Screen content: code-like lines -->
+            <g transform="translate(26, 32)">
+              <!-- Line 1 — accent colored keyword -->
+              <rect x="0" y="0" width="30" height="7" rx="3" fill="#c8a96e" opacity="0.9"/>
+              <rect x="36" y="0" width="55" height="7" rx="3" fill="#7c9cff" opacity="0.7"/>
+              <rect x="97" y="0" width="40" height="7" rx="3" fill="#e8e8f0" opacity="0.3"/>
+
+              <!-- Line 2 -->
+              <rect x="0" y="16" width="20" height="6" rx="3" fill="#ff7c7c" opacity="0.8"/>
+              <rect x="26" y="16" width="70" height="6" rx="3" fill="#e8e8f0" opacity="0.25"/>
+              <rect x="102" y="16" width="35" height="6" rx="3" fill="#7c9cff" opacity="0.5"/>
+
+              <!-- Line 3 -->
+              <rect x="14" y="30" width="50" height="6" rx="3" fill="#c8a96e" opacity="0.6"/>
+              <rect x="70" y="30" width="45" height="6" rx="3" fill="#e8e8f0" opacity="0.2"/>
+
+              <!-- Line 4 -->
+              <rect x="14" y="44" width="28" height="6" rx="3" fill="#7c9cff" opacity="0.7"/>
+              <rect x="48" y="44" width="60" height="6" rx="3" fill="#e8e8f0" opacity="0.2"/>
+              <rect x="114" y="44" width="20" height="6" rx="3" fill="#ff7c7c" opacity="0.6"/>
+
+              <!-- Line 5 -->
+              <rect x="0" y="58" width="30" height="6" rx="3" fill="#c8a96e" opacity="0.9"/>
+              <rect x="36" y="58" width="90" height="6" rx="3" fill="#e8e8f0" opacity="0.2"/>
+
+              <!-- Bar chart mini preview -->
+              <g transform="translate(0, 78)">
+                <rect x="0" y="32" width="16" height="28" rx="3" fill="#c8a96e" opacity="0.8"/>
+                <rect x="22" y="20" width="16" height="40" rx="3" fill="#7c9cff" opacity="0.7"/>
+                <rect x="44" y="10" width="16" height="50" rx="3" fill="#c8a96e" opacity="0.6"/>
+                <rect x="66" y="25" width="16" height="35" rx="3" fill="#ff7c7c" opacity="0.6"/>
+                <rect x="88" y="5" width="16" height="55" rx="3" fill="#7c9cff" opacity="0.8"/>
+                <rect x="110" y="15" width="16" height="45" rx="3" fill="#c8a96e" opacity="0.7"/>
+                <!-- baseline -->
+                <line x1="0" y1="62" x2="140" y2="62" stroke="#e8e8f0" stroke-width="0.5" opacity="0.2"/>
+              </g>
+
+              <!-- Cursor blink -->
+              <rect x="0" y="152" width="8" height="14" rx="1" fill="#c8a96e" opacity="0.9" class="cursor-blink"/>
+            </g>
+
+            <!-- Camera dot -->
+            <circle cx="125" cy="5" r="3" fill="#7c9cff" opacity="0.5"/>
+          </g>
+
+          <!-- Floating pencil/design icon -->
+          <!-- <g class="float-elem float-medium" transform="translate(60, 160)">
+            <circle cx="0" cy="0" r="20" fill="#1e1e2e" stroke="#c8a96e" stroke-width="1" opacity="0.85"/>
+            <text x="0" y="7" text-anchor="middle" font-size="16">✏️</text>
+          </g> -->
+
+          <!-- Megaphone/social icon -->
+          <!-- <g class="float-elem float-fast" transform="translate(370, 185)">
+            <circle cx="0" cy="0" r="20" fill="#1e1e2e" stroke="#ff7c7c" stroke-width="1" opacity="0.85"/>
+            <text x="0" y="7" text-anchor="middle" font-size="16">📢</text>
+          </g> -->
+
+          <!-- Small sparkle dots -->
+          <circle cx="160" cy="60" r="3" fill="#c8a96e" opacity="0.6" class="twinkle"/>
+          <circle cx="310" cy="40" r="2" fill="#7c9cff" opacity="0.5" class="twinkle-delay"/>
+          <circle cx="80" cy="400" r="2.5" fill="#c8a96e" opacity="0.5" class="twinkle"/>
+          <circle cx="340" cy="420" r="2" fill="#ff7c7c" opacity="0.4" class="twinkle-delay"/>
+          <circle cx="195" cy="455" r="2" fill="#7c9cff" opacity="0.5" class="twinkle"/>
+
+          <!-- Bottom tag -->
+          <g transform="translate(100, 390)">
+            <rect x="0" y="0" width="220" height="46" rx="23" fill="#1a1a2e" stroke="#c8a96e" stroke-width="1" opacity="0.85"/>
+            <circle cx="23" cy="23" r="13" fill="#c8a96e" opacity="0.9"/>
+            <text x="23" y="28" text-anchor="middle" font-size="14" fill="#0a0a0f">AJ</text>
+            <text x="115" y="19" text-anchor="middle" font-size="10" fill="#e8e8f0" font-family="sans-serif" font-weight="500" opacity="0.9">Digital Marketer</text>
+            <text x="115" y="33" text-anchor="middle" font-size="9" fill="#c8a96e" font-family="sans-serif" opacity="0.8">& Creative</text>
+          </g>
+        </svg>
       </div>
     </div>
+
     <div class="hero-scroll">
       <span>Scroll</span>
       <div class="scroll-line"></div>
@@ -84,7 +243,7 @@
             </div>
             <div class="detail-item">
               <span class="detail-label">Email</span>
-              <span>abhibadshah003@gmail.com</span>
+              <span>abhishekjangid7021@gmail.com</span>
             </div>
           </div>
         </div>
@@ -148,14 +307,12 @@
     </div>
   </section>
 
-
   <!-- Education -->
   <section class="section experience" id="education">
     <div class="container">
       <div class="section-label reveal">03 — Education</div>
       <h2 class="section-title reveal">My Journey<br /><span class="italic">So Far</span></h2>
       <div class="timeline">
-
         <div class="timeline-item reveal">
           <div class="timeline-dot"></div>
           <div class="timeline-content">
@@ -170,8 +327,8 @@
           <div class="timeline-content">
             <span class="timeline-date">2020 - 2021</span>
             <h3>Higher Secondary Certificate</h3>
-            <h4>Fathima Hr. Sec. School,Puducherry</h4>
-            <p>Graduated with a 72%</p>
+            <h4>Fathima Hr. Sec. School, Puducherry</h4>
+            <p>Completed with a 72%</p>
           </div>
         </div>
         <div class="timeline-item reveal">
@@ -179,21 +336,19 @@
           <div class="timeline-content">
             <span class="timeline-date">2018 - 2019</span>
             <h3>Secondary School Leaving Certificate</h3>
-            <h4>Senthil Matriculation Hr. Sec. School,Puducherry</h4>
-            <p>Graduated with a 62%</p>
+            <h4>Senthil Matriculation Hr. Sec. School, Puducherry</h4>
+            <p>Completed with a 62%</p>
           </div>
         </div>
-
       </div>
     </div>
   </section>
 
-
   <!-- EXPERIENCE -->
   <section class="section experience" id="experience">
     <div class="container">
-      <div class="section-label reveal">04 — Experience (Internship) & Certifications</div>
-      <!-- <h2 class="section-title reveal">My Journey<br /><span class="italic">So Far</span></h2> -->
+      <div class="section-label reveal">04 — Experience & Certifications</div>
+      <h2 class="section-title reveal">Work & Growth<br /><span class="italic">Story</span></h2>
       <div class="timeline">
         <div class="timeline-item reveal">
           <div class="timeline-dot"></div>
@@ -205,7 +360,6 @@
               strategies to engage audiences and improve online presence across various digital platforms.</p>
           </div>
         </div>
-
         <div class="timeline-item reveal">
           <div class="timeline-dot"></div>
           <div class="timeline-content">
@@ -213,8 +367,9 @@
             <h3>Professional Development</h3>
             <h4>Multiple Institutions</h4>
             <p> - Advanced Prompt Engineering with ChatGPT</p>
-            <p> - MS Excel Certification at SJC</p>
-            <p> - Business and Sustainable Development — continuously upskilling to stay ahead in the digital landscape.</p>
+            <p> - MS Excel Certification</p>
+            <p> - Business and Sustainable Development</p>
+            <p> - ChatGPT for Digital Marketing</p>
           </div>
         </div>
       </div>
@@ -247,7 +402,7 @@
           </div>
           <div class="project-glow"></div>
         </div>
-        <div class=" hobbies-card reveal">
+        <div class="hobbies-card reveal">
           <div class="project-number">Creative Pursuits</div>
           <div class="project-content">
             <p>Beyond academics and work, I channel my creativity through various personal projects and hobbies that
@@ -288,9 +443,9 @@
       <p class="contact-sub reveal">I'm open to opportunities, collaborations, and conversations. Don't hesitate to
         reach out!</p>
       <div class="contact-cards reveal">
-        <a href="mailto:abhibadshah003@gmail.com" class="contact-card">
+        <a href="mailto:abhishekjangid7021@gmail.com" class="contact-card">
           <span class="contact-icon">✉️</span>
-          <span>abhibadshah003@gmail.com</span>
+          <span>abhishekjangid7021@gmail.com</span>
         </a>
         <a href="tel:+919121327021" class="contact-card">
           <span class="contact-icon">📞</span>

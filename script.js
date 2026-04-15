@@ -22,45 +22,59 @@ function animateTrail() {
 }
 animateTrail();
 
+// ---- Dark / Light Mode Toggle ----
+const themeToggle = document.getElementById('themeToggle');
+const html = document.documentElement;
+
+// Load saved preference
+const savedTheme = localStorage.getItem('portfolio-theme') || 'dark';
+html.setAttribute('data-theme', savedTheme);
+
+themeToggle.addEventListener('click', () => {
+  const current = html.getAttribute('data-theme');
+  const next = current === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  localStorage.setItem('portfolio-theme', next);
+});
+
 // ---- Nav Scroll Effect ----
 const nav = document.getElementById('nav');
 window.addEventListener('scroll', () => {
-  if (window.scrollY > 60) {
-    nav.classList.add('scrolled');
-  } else {
-    nav.classList.remove('scrolled');
-  }
+  nav.classList.toggle('scrolled', window.scrollY > 60);
 });
 
 // ---- Burger Menu ----
 const burger = document.getElementById('burger');
+const navLinks = document.getElementById('nav-links');
+let menuOpen = false;
+
 burger.addEventListener('click', () => {
-  const links = document.querySelector('.nav-links');
-  const isOpen = links.style.display === 'flex';
-  if (isOpen) {
-    links.style.display = 'none';
-    links.style.position = '';
-    links.style.flexDirection = '';
+  menuOpen = !menuOpen;
+  navLinks.classList.toggle('open', menuOpen);
+
+  // Animate burger into X
+  const spans = burger.querySelectorAll('span');
+  if (menuOpen) {
+    spans[0].style.transform = 'translateY(7px) rotate(45deg)';
+    spans[1].style.opacity = '0';
+    spans[2].style.transform = 'translateY(-7px) rotate(-45deg)';
   } else {
-    links.style.display = 'flex';
-    links.style.position = 'fixed';
-    links.style.top = '70px';
-    links.style.left = '0';
-    links.style.right = '0';
-    links.style.flexDirection = 'column';
-    links.style.background = 'rgba(10,10,15,0.97)';
-    links.style.padding = '2rem';
-    links.style.gap = '1.5rem';
-    links.style.borderBottom = '1px solid rgba(255,255,255,0.07)';
-    links.style.backdropFilter = 'blur(20px)';
+    spans[0].style.transform = '';
+    spans[1].style.opacity = '';
+    spans[2].style.transform = '';
   }
 });
 
+// Close menu when a nav link is clicked
 document.querySelectorAll('.nav-links a').forEach(link => {
   link.addEventListener('click', () => {
-    const links = document.querySelector('.nav-links');
     if (window.innerWidth < 900) {
-      links.style.display = 'none';
+      menuOpen = false;
+      navLinks.classList.remove('open');
+      const spans = burger.querySelectorAll('span');
+      spans[0].style.transform = '';
+      spans[1].style.opacity = '';
+      spans[2].style.transform = '';
     }
   });
 });
@@ -84,9 +98,15 @@ document.querySelectorAll('.hero-content .reveal').forEach((el, i) => {
   setTimeout(() => el.classList.add('visible'), 200 + i * 150);
 });
 
+// Hero illustration reveal with slight delay
+const heroIllustration = document.querySelector('.hero-illustration');
+if (heroIllustration) {
+  setTimeout(() => heroIllustration.classList.add('visible'), 600);
+}
+
 // ---- Active Nav Link on Scroll ----
 const sections = document.querySelectorAll('section[id]');
-const navLinks = document.querySelectorAll('.nav-links a');
+const navLinksList = document.querySelectorAll('.nav-links a');
 
 window.addEventListener('scroll', () => {
   let current = '';
@@ -97,7 +117,7 @@ window.addEventListener('scroll', () => {
     }
   });
 
-  navLinks.forEach(link => {
+  navLinksList.forEach(link => {
     link.style.color = '';
     if (link.getAttribute('href') === `#${current}`) {
       link.style.color = 'var(--accent)';
